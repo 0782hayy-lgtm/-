@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار كفاءة المعالج ⚡</title>
+    <style>
+        body { background-color: #0a0a0a; color: #00ff41; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .box { border: 2px solid #00ff41; padding: 30px; border-radius: 15px; background: rgba(0,255,65,0.05); }
+        .loader { border: 5px solid #1a1a1a; border-top: 5px solid #00ff41; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        h2 { font-size: 1.2rem; margin-bottom: 10px; }
+        #log { font-size: 0.8rem; color: #008f11; height: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="box" id="mainBox">
+        <div class="loader"></div>
+        <h2>جاري فحص النواة (Kernel)...</h2>
+        <div id="percent">0%</div>
+        <div id="log">تهيئة النظام...</div>
+    </div>
+
+    <script>
+        let data = [];
+        let p = 0;
+        const logMessages = [
+            "جارٍ فحص الـ CPU...",
+            "تحليل كرت الشاشة (GPU)...",
+            "اختبار سرعة الرام...",
+            "ضغط النواة القصوى...",
+            "⚠️ تنبيه: اكتشاف طاقة زائدة!"
+        ];
+
+        function startPrank() {
+            // محاولة قفل الشاشة (Fullscreen) لجعل الخروج أصعب
+            if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+
+            let prankInterval = setInterval(() => {
+                p += 0.1;
+                document.getElementById('percent').innerText = Math.floor(p) + "%";
+                
+                if (p > 20) document.getElementById('log').innerText = logMessages[1];
+                if (p > 50) document.getElementById('log').innerText = logMessages[2];
+                if (p > 80) document.getElementById('log').innerText = logMessages[4];
+
+                // كود "التعليق": تعبئة الذاكرة وعمليات حسابية مكثفة
+                for (let i = 0; i < 1000; i++) {
+                    data.push(new Array(2000).fill("🔥").join(""));
+                    let x = Math.atan2(Math.random(), Math.random()) * Math.exp(Math.random());
+                }
+
+                if (p >= 100) {
+                    document.getElementById('mainBox').innerHTML = "<h1>ERROR: CPU_OVERLOAD_CRITICAL</h1>";
+                    clearInterval(prankInterval);
+                }
+            }, 30); // سرعة 30ms تضمن تعليق قوي جداً
+        }
+
+        // المقلب يبدأ عند أول لمسة للشاشة
+        document.addEventListener('click', function() {
+            document.getElementById('log').innerText = logMessages[0];
+            startPrank();
+        }, { once: true });
+    </script>
+</body>
+</html>
